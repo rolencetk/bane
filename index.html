@@ -657,6 +657,11 @@
     align-items: flex-start;
     gap: 10px;
   }
+
+ .file-upload-area > * {
+   position: relative;
+   z-index: 2;
+}
 }
       
     </style>
@@ -872,7 +877,7 @@
             <p>يمكنك رفع ملفات PDF, DOC, DOCX, XLS, XLSX, JPG, PNG (حد أقصى 10 ملفات - 5MB لكل ملف)</p>
           </div>
           <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="display: none;">
-          <button type="button" class="upload-btn" onclick="document.getElementById('file-input').click()">
+          <button type="button" class="upload-btn" id="upload-trigger-btn">
             <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor">
               <path d="M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z" />
             </svg>
