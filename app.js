@@ -53,3 +53,9 @@ function handleOrderForm(event) {
   if (uploadedFilesBox) uploadedFilesBox.style.display = 'none';
   backToSelection();
 }
+
+document.getElementById('upload-trigger-btn')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById('file-input')?.click();
+});
