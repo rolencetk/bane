@@ -198,6 +198,466 @@
 .stats-box .stat-item:hover::before {
   display: none;
 }
+
+      /* Order Form Styles */
+.order-form-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+  border-radius: 24px;
+  padding: 0;
+  border: 1px solid rgba(14, 77, 124, 0.2);
+  box-shadow: 0 15px 50px rgba(4, 40, 69, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.order-form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(14, 77, 124, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(229, 203, 76, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.form-header {
+  background: linear-gradient(135deg, #0E4D7C 0%, #2473A9 100%);
+  padding: 25px 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(5px);
+}
+
+.form-header h3 {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.order-form {
+  padding: 50px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: #042845;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 16px 20px;
+  border: 2px solid rgba(14, 77, 124, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #042845;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0E4D7C;
+  box-shadow: 0 0 0 4px rgba(14, 77, 124, 0.1);
+  background: rgba(255, 255, 255, 1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 2px solid rgba(14, 77, 124, 0.1);
+}
+
+.form-actions .btn {
+  min-width: 140px;
+  padding: 16px 32px;
+}
+
+/* File Upload Styles */
+.file-upload-container {
+  width: 100%;
+}
+
+.file-upload-area {
+  border: 3px dashed rgba(14, 77, 124, 0.3);
+  border-radius: 16px;
+  padding: 40px 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.5);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.file-upload-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(14, 77, 124, 0.02) 0%, rgba(229, 203, 76, 0.02) 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.file-upload-area:hover {
+  border-color: #0E4D7C;
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(14, 77, 124, 0.1);
+}
+
+.file-upload-area:hover::before {
+  opacity: 1;
+}
+
+.file-upload-area.dragover,
+.file-upload-area.is-dragover {
+  border-color: #E5CB4C;
+  background: rgba(229, 203, 76, 0.1);
+  transform: scale(1.02);
+}
+
+.upload-icon {
+  margin-bottom: 20px;
+  color: #0E4D7C;
+  opacity: 0.7;
+  transition: all 0.3s;
+}
+
+.file-upload-area:hover .upload-icon {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.upload-text h4 {
+  font-size: 20px;
+  color: #042845;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.upload-text p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.upload-btn {
+  background: linear-gradient(135deg, #0E4D7C 0%, #2473A9 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(14, 77, 124, 0.3);
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(14, 77, 124, 0.4);
+}
+
+.uploaded-files {
+  margin-top: 25px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(14, 77, 124, 0.2);
+  border-radius: 16px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+}
+
+.files-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(14, 77, 124, 0.1);
+}
+
+.files-header h4 {
+  margin: 0;
+  color: #042845;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.files-count {
+  background: linear-gradient(135deg, #E5CB4C 0%, #83610D 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.files-list {
+  display: grid;
+  gap: 12px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(14, 77, 124, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.file-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(135deg, #0E4D7C 0%, #E5CB4C 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.file-item:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(14, 77, 124, 0.3);
+  transform: translateX(5px);
+}
+
+.file-item:hover::before {
+  opacity: 1;
+}
+
+.file-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.file-icon.pdf { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+.file-icon.doc { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+.file-icon.xls { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+.file-icon.img { background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); }
+.file-icon.other { background: linear-gradient(135deg, #64748b 0%, #475569 100%); }
+
+.file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-name {
+  font-weight: 600;
+  color: #042845;
+  font-size: 14px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-size {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.file-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.file-status.success { color: #16a34a; }
+.file-status.error { color: #dc2626; }
+.file-status.uploading { color: #2563eb; }
+
+.file-remove {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.file-remove:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #dc2626;
+  transform: scale(1.1);
+}
+
+.upload-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(135deg, #0E4D7C 0%, #E5CB4C 100%);
+  transition: width 0.3s;
+  border-radius: 0 0 12px 12px;
+}
+
+/* Responsive Form */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .order-form {
+    padding: 30px 20px;
+  }
+
+  .form-header {
+    padding: 20px;
+  }
+
+  .form-header h3 {
+    font-size: 22px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .service-options {
+    grid-template-columns: 1fr;
+  }
+
+  .service-option {
+    padding: 30px 20px;
+  }
+
+  .file-upload-area {
+    padding: 30px 20px;
+  }
+
+  .upload-text h4 {
+    font-size: 18px;
+  }
+
+  .upload-text p {
+    font-size: 13px;
+  }
+
+  .file-item {
+    padding: 12px 15px;
+  }
+
+  .file-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .files-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
       
     </style>
 </head>
@@ -336,6 +796,122 @@
       <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
      </form>
    </section>
+
+      <!-- ضعي هذا السطر داخل زر المحاسبة وزر المالية في #orders: -->
+<!-- data-service="طلب خدمة المحاسبة" onclick="openOrderForm(this)" -->
+<!-- data-service="طلب خدمة المالية" onclick="openOrderForm(this)" -->
+
+<!-- Order Form -->
+<div id="order-form-container" class="order-form-container" style="display: none; margin-top: 30px;">
+  <div class="form-header">
+    <button type="button" class="back-btn" onclick="backToSelection()">
+      <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+      </svg>
+      العودة
+    </button>
+    <h3 id="form-title">طلب خدمة المحاسبة</h3>
+  </div>
+
+  <form class="order-form" onsubmit="handleOrderForm(event)">
+    <input type="hidden" id="selectedService" name="selectedService" value="طلب خدمة المحاسبة">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fullName">الاسم الكامل *</label>
+        <input type="text" id="fullName" name="fullName" placeholder="أدخل اسمك الكامل" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">رقم الهاتف *</label>
+        <input type="tel" id="phone" name="phone" placeholder="+213 XXX XXX XXX" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني *</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="projectName">اسم المشروع *</label>
+        <input type="text" id="projectName" name="projectName" placeholder="اسم الشركة أو المشروع" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="helpDate">تاريخ المساعدة المطلوبة *</label>
+        <input type="date" id="helpDate" name="helpDate" required>
+      </div>
+      <div class="form-group">
+        <label for="paymentMethod">طريقة الدفع *</label>
+        <select id="paymentMethod" name="paymentMethod" required>
+          <option value="">اختر طريقة الدفع</option>
+          <option value="cash">نقداً</option>
+          <option value="bank-transfer">تحويل بنكي</option>
+          <option value="ccp">حساب جاري بريدي (CCP)</option>
+          <option value="edahabia">الذهبية (Edahabia)</option>
+          <option value="installments">أقساط</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="serviceDetails">تفاصيل الخدمة المطلوبة</label>
+      <textarea id="serviceDetails" name="serviceDetails" rows="4" placeholder="اكتب تفاصيل إضافية عن الخدمة المطلوبة..."></textarea>
+    </div>
+
+    <!-- File Upload Section -->
+    <div class="form-group full-width">
+      <label for="file-input">المستندات والملفات المرفقة</label>
+      <div class="file-upload-container">
+        <div class="file-upload-area" id="file-upload-area">
+          <div class="upload-icon">
+            <svg width="48" height="48" viewbox="0 0 24 24" fill="currentColor">
+              <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+            </svg>
+          </div>
+          <div class="upload-text">
+            <h4>اسحب الملفات هنا أو انقر للاختيار</h4>
+            <p>يمكنك رفع ملفات PDF, DOC, DOCX, XLS, XLSX, JPG, PNG (حد أقصى 10 ملفات - 5MB لكل ملف)</p>
+          </div>
+          <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" style="display: none;">
+          <button type="button" class="upload-btn" onclick="document.getElementById('file-input').click()">
+            <svg width="20" height="20" viewbox="0 0 24 24" fill="currentColor">
+              <path d="M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z" />
+            </svg>
+            اختيار الملفات
+          </button>
+        </div>
+
+        <div class="uploaded-files" id="uploaded-files" style="display: none;">
+          <div class="files-header">
+            <h4>الملفات المرفقة</h4>
+            <span class="files-count" id="files-count">0 ملف</span>
+          </div>
+          <div class="files-list" id="files-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label for="budget">الميزانية المتوقعة (اختياري)</label>
+      <select id="budget" name="budget">
+        <option value="">اختر النطاق السعري</option>
+        <option value="under-50k">أقل من 50,000 دج</option>
+        <option value="50k-100k">50,000 - 100,000 دج</option>
+        <option value="100k-200k">100,000 - 200,000 دج</option>
+        <option value="200k-500k">200,000 - 500,000 دج</option>
+        <option value="over-500k">أكثر من 500,000 دج</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" onclick="backToSelection()">إلغاء</button>
+      <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+    </div>
+  </form>
+</div>
   </main>
 
 </body>
